@@ -1,0 +1,356 @@
+/* Workspace exports: presets as a radio group, a running export, the manifest as evidence.
+   Class prefix ex-. */
+
+.ex-page {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-7) var(--space-10);
+}
+
+.ex-mono {
+  font-family: var(--font-mono);
+}
+
+/* A reviewer's reason beside the disabled New export. */
+.ex-locked {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Running and finished export ---------- */
+
+.ex-status {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  border-color: var(--line-strong);
+}
+
+.ex-status__icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--text-2);
+}
+
+.ex-status__icon--ok {
+  color: var(--ok);
+}
+
+.ex-status__text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ex-status__title {
+  font-size: var(--text-xl);
+}
+
+.ex-status__meta {
+  font-weight: 500;
+}
+
+.ex-status__note {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ex-status__progress {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* The one job running now gets the gold fill. */
+.ex-progress {
+  height: 8px;
+  color: var(--accent);
+}
+
+.ex-status__stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ex-status__percent {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Layout ---------- */
+
+.ex-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+  align-items: start;
+  gap: var(--space-7);
+}
+
+.ex-main {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.ex-section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.ex-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ex-section__title {
+  font-size: var(--text-xl);
+}
+
+/* ---------- Presets ---------- */
+
+.ex-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.ex-preset {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface-1);
+  color: var(--text);
+  font-family: var(--font-body);
+  text-align: start;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.ex-preset:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+/* Only the chosen preset looks chosen. */
+.ex-preset[aria-checked="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ex-preset__view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 9rem;
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+
+.ex-preset__frame {
+  border-radius: var(--radius-s);
+}
+
+.ex-preset__frame--film {
+  width: 100%;
+}
+
+.ex-preset__frame--vertical,
+.ex-preset__frame--square {
+  width: auto;
+  height: 100%;
+}
+
+.ex-preset__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-inline: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ex-preset__check {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+
+.ex-preset__size,
+.ex-preset__note {
+  padding-inline: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.ex-preset__note {
+  color: var(--text-2);
+}
+
+/* ---------- Options ---------- */
+
+.ex-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+/* ---------- Manifest ---------- */
+
+.ex-manifest {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.ex-manifest__body {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ex-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.ex-fact {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.ex-fact--pair {
+  grid-column: auto;
+}
+
+.ex-fact__label {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ex-fact__value {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ex-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.ex-chip {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-s);
+  background: var(--surface-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.ex-checksum {
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.ex-json {
+  min-width: 0;
+}
+
+.ex-json__summary {
+  width: fit-content;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  list-style-position: inside;
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease);
+}
+
+.ex-json__summary:hover {
+  background: var(--surface-3);
+}
+
+.ex-json__code {
+  max-height: 24rem;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-4);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 64rem) {
+  .ex-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .ex-page {
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-9);
+  }
+
+  .ex-presets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One row per preset: the frame beside its name. */
+  .ex-preset {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+
+  .ex-preset__view {
+    grid-row: span 3;
+    height: 5rem;
+    margin-bottom: 0;
+    padding: var(--space-2);
+  }
+
+  .ex-status {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ex-status__action {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

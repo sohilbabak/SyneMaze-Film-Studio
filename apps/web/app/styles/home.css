@@ -1,0 +1,275 @@
+/* Studio home and projects page. Class prefix hm-. */
+
+/* ---------- Page frames ---------- */
+
+.hm-home {
+  display: grid;
+  gap: var(--space-9);
+  padding-block: var(--space-8) var(--space-10);
+}
+
+.hm-page {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-8) var(--space-10);
+}
+
+/* ---------- Greeting and prompt ---------- */
+
+.hm-hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-top: var(--space-5);
+  text-align: center;
+}
+
+.hm-hero__date {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.hm-hero__title {
+  font-size: clamp(var(--text-2xl), 1.2rem + 2.6vw, var(--text-4xl));
+}
+
+.hm-hero__lead {
+  max-width: 48ch;
+  color: var(--text-2);
+  font-size: clamp(var(--text-lg), 1rem + 0.6vw, var(--text-xl));
+  text-wrap: balance;
+}
+
+.hm-hero__prompt {
+  width: min(100%, 56rem);
+  margin-top: var(--space-5);
+  text-align: start;
+}
+
+/* ---------- Sections ---------- */
+
+.hm-section {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.hm-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.hm-section__title {
+  font-size: var(--text-xl);
+}
+
+/* ---------- Progress: a bar and its number ---------- */
+
+.hm-progress {
+  flex: 1;
+  min-width: 3rem;
+  max-width: 16rem;
+}
+
+.hm-progress__text {
+  flex: none;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Continue card ---------- */
+
+.hm-continue {
+  display: block;
+  border-radius: var(--radius-xl);
+  color: var(--text);
+}
+
+.hm-continue__frame {
+  border-radius: var(--radius-xl);
+}
+
+.hm-continue:hover {
+  --ui-media-ring: inset 0 0 0 1px var(--line-strong);
+}
+
+.hm-continue__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.hm-continue__row--progress {
+  width: min(100%, 24rem);
+  margin-top: var(--space-1);
+}
+
+.hm-continue__meta {
+  font-size: var(--text-sm);
+}
+
+.hm-continue__title {
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-2xl), 1.3rem + 1.5vw, var(--text-3xl));
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.hm-continue__logline {
+  max-width: 58ch;
+}
+
+.hm-continue__action {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+}
+
+/* ---------- Project cards ---------- */
+
+/* auto-fit: two cards share the row, three sit side by side, one does not stretch past its cap. */
+.hm-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: var(--space-6) var(--space-5);
+}
+
+.hm-projects__item {
+  min-width: 0;
+  max-width: 44rem;
+}
+
+.hm-projects--posters .hm-projects__item {
+  max-width: 24rem;
+}
+
+.hm-project {
+  display: grid;
+  gap: var(--space-3);
+  border-radius: var(--radius-l);
+  color: var(--text);
+}
+
+.hm-project:hover {
+  --ui-media-ring: inset 0 0 0 1px var(--line-strong);
+}
+
+.hm-project__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.hm-project__meta {
+  font-size: var(--text-sm);
+}
+
+.hm-project__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline: var(--space-1);
+  color: var(--text-2);
+}
+
+/* ---------- Local fixture numbers ---------- */
+
+.hm-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3) var(--space-7);
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface-1);
+}
+
+.hm-stats__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+}
+
+.hm-stats__icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--info);
+}
+
+.hm-stats__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-7);
+}
+
+.hm-stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.hm-stat__label {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.hm-stat__value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-stats__note {
+  flex-basis: 100%;
+  color: var(--text-2);
+  font-size: var(--text-xs);
+}
+
+/* ---------- Narrower screens ---------- */
+
+/* 21:9 gets too short for the title, logline and progress: the still grows taller instead. */
+@media (max-width: 64rem) {
+  .hm-continue__frame {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hm-home {
+    gap: var(--space-8);
+    padding-block: var(--space-5) var(--space-9);
+  }
+
+  .hm-page {
+    padding-block: var(--space-6) var(--space-9);
+  }
+
+  .hm-continue,
+  .hm-continue__frame {
+    border-radius: var(--radius-l);
+  }
+
+  .hm-continue__frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* Two lines of logline, so the text does not climb over the still. */
+  .hm-continue__logline {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}

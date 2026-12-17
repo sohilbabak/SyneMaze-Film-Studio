@@ -1,0 +1,310 @@
+/* Workspace story. Class prefix sy-. See README.md. */
+
+.sy {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* ---------- Save and planner feedback ---------- */
+
+.sy-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.sy-saved__icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ok);
+}
+
+.sy-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  background: var(--surface-2);
+}
+
+.sy-plan__icon {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--info);
+}
+
+.sy-plan__text {
+  display: grid;
+  flex: 1 1 20rem;
+  gap: var(--space-1);
+}
+
+.sy-plan__title {
+  font-weight: 600;
+}
+
+.sy-plan__body {
+  color: var(--text-2);
+}
+
+.sy-plan__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ---------- The document ---------- */
+
+.sy-form {
+  display: grid;
+  gap: var(--space-9);
+}
+
+.sy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) minmax(16rem, 22rem);
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-8);
+}
+
+.sy-doc {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* Both grow with their text where the browser can (field-sizing), so nothing is cut off. */
+.sy-logline,
+.sy-synopsis {
+  field-sizing: content;
+}
+
+.sy-logline {
+  min-height: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.35;
+}
+
+.sy-synopsis {
+  line-height: 1.65;
+}
+
+.sy-outline {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sy-outline__legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+.sy-point {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sy-point__num {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  border-radius: var(--radius-m);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.sy-aside {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sy-settings {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sy-settings__title {
+  font-size: var(--text-lg);
+}
+
+.sy-note {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.sy-note__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--info);
+}
+
+.sy-note__text {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.sy-note__title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Scenes ---------- */
+
+.sy-scenes {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sy-scenes__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.sy-scenes__meta {
+  color: var(--text-2);
+}
+
+.sy-scene-list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sy-scene {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  padding: clamp(var(--space-4), 2.5vw, var(--space-6));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface-1);
+}
+
+.sy-scene__num {
+  color: var(--text-2);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sy-scene__text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sy-scene__label {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.sy-scene__title {
+  font-size: var(--text-xl);
+}
+
+.sy-scene__summary {
+  max-width: 60ch;
+}
+
+.sy-scene__facts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.sy-scene__clock {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.sy-beats {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.sy-scene__shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.sy-shot {
+  display: block;
+  border-radius: var(--radius-l);
+  color: var(--text);
+}
+
+.sy-shot__code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.sy-shot__title {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (max-width: 64rem) {
+  .sy-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sy-scene {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+
+  .sy-scene__shots {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  .sy-form {
+    gap: var(--space-8);
+  }
+
+  .sy-scene {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .sy-scene__num {
+    font-size: var(--text-2xl);
+  }
+
+  .sy-scene__shots {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sy-logline {
+    font-size: var(--text-lg);
+  }
+}

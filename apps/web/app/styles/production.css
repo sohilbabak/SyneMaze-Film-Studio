@@ -1,0 +1,438 @@
+/* Workspace production: the focused shot editor. Class prefix pr-. */
+
+.pr-page {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-7) var(--space-10);
+}
+
+/* ---------- Shot navigation in the title ---------- */
+
+.pr-shots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pr-shots__pos {
+  min-width: 4.5rem;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* ---------- Layout: stage and plan on the left, the panel on the right ---------- */
+
+.pr-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+  grid-template-areas:
+    "stage panel"
+    "plan panel";
+  /* The panel spans both rows; the flexible second row absorbs its extra height. */
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: var(--space-6) var(--space-7);
+}
+
+.pr-stage {
+  grid-area: stage;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.pr-panel {
+  grid-area: panel;
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding-top: var(--space-2);
+}
+
+.pr-plan {
+  grid-area: plan;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* ---------- Player ---------- */
+
+.pr-player {
+  border-radius: var(--radius-xl);
+}
+
+/* ---------- Filmstrip ---------- */
+
+/* One provenance label for the whole strip; the stage's grid gap is too wide for a caption. */
+.pr-strip__badge {
+  justify-self: start;
+  margin-block: var(--space-1) calc(-1 * var(--space-2));
+}
+
+.pr-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.pr-strip__item {
+  min-width: 0;
+}
+
+.pr-take {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-l);
+  background: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  text-align: start;
+}
+
+.pr-take__caption {
+  display: grid;
+  gap: 2px;
+  padding-inline: var(--space-1);
+}
+
+.pr-take:hover {
+  --ui-media-ring: inset 0 0 0 1px var(--line-strong);
+}
+
+/* The take in the player: a gold ring, the active state. */
+.pr-take[aria-pressed="true"] {
+  --ui-media-ring: inset 0 0 0 2px var(--accent);
+}
+
+.pr-take__label {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pr-take__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.pr-take__state .lucide {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--ok);
+}
+
+/* The empty fourth slot, as tall as a take with its caption: generating fills it. A quiet
+   shortcut, so the gold Generate variant in the panel stays the one primary action. */
+.pr-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+  padding: var(--space-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-l);
+  background: none;
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.pr-slot:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-1);
+  color: var(--text);
+}
+
+/* While the fixture is added the slot keeps focus but does not react. */
+.pr-slot[aria-disabled="true"],
+.pr-slot[aria-disabled="true"]:hover {
+  border-style: solid;
+  border-color: var(--line);
+  background: none;
+  color: var(--text-2);
+  cursor: progress;
+}
+
+/* A reviewer's slot: shown, disabled, its reason in the title and under Generate variant. */
+.pr-slot:disabled,
+.pr-slot:disabled:hover {
+  border-color: var(--line);
+  background: none;
+  color: var(--text-2);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pr-slot .lucide {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- The selected take: title, facts, approval ---------- */
+
+.pr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding-top: var(--space-2);
+}
+
+.pr-meta__title {
+  flex: 1 1 100%;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pr-meta__approved {
+  min-height: 2.75rem;
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.pr-facts {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.pr-fact {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pr-fact__label {
+  color: var(--text-2);
+  font-size: var(--text-xs);
+}
+
+.pr-fact__value {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pr-fact__value--mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* ---------- Panel ---------- */
+
+.pr-panel__tabs {
+  margin-inline: calc(-1 * clamp(var(--space-4), 2.5vw, var(--space-6)));
+  padding-inline: var(--space-3);
+}
+
+.pr-panel__tab {
+  flex: 1;
+  justify-content: center;
+}
+
+.pr-panel__body {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.pr-panel__body[hidden] {
+  display: none;
+}
+
+.pr-panel__title {
+  font-size: var(--text-lg);
+}
+
+.pr-adapter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+}
+
+.pr-adapter__icon {
+  grid-row: span 3;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 2px;
+  color: var(--info);
+}
+
+.pr-adapter__title {
+  font-weight: 600;
+}
+
+.pr-adapter__text {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.pr-notice {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--err) 45%, transparent);
+  border-radius: var(--radius-m);
+}
+
+.pr-notice__title {
+  font-weight: 600;
+}
+
+.pr-notice__text {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.pr-notice--ok {
+  display: flex;
+  align-items: center;
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.pr-notice--ok .lucide {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ok);
+}
+
+.pr-prompt {
+  min-height: 8rem;
+}
+
+.pr-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* The hint belongs to Duration but sits under both fields. */
+.pr-duration-hint {
+  margin-top: calc(-1 * var(--space-3));
+}
+
+.pr-facts--panel {
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--line);
+}
+
+.pr-generate {
+  width: 100%;
+  min-height: 3.25rem;
+}
+
+/* ---------- Jobs ---------- */
+
+.pr-jobs {
+  display: grid;
+}
+
+.pr-job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.pr-job__label {
+  font-weight: 600;
+}
+
+.pr-job__meta,
+.pr-job__error {
+  grid-column: 1 / -1;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.pr-job__error {
+  color: var(--err);
+}
+
+.pr-job__retry {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: var(--space-2);
+}
+
+/* ---------- Shot plan ---------- */
+
+.pr-plan__title {
+  font-size: var(--text-xl);
+}
+
+.pr-plan__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+  gap: var(--space-4) var(--space-6);
+}
+
+.pr-plan__facts .pr-fact__value {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 64rem) {
+  .pr-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "stage"
+      "panel"
+      "plan";
+  }
+}
+
+@media (max-width: 40rem) {
+  .pr-page {
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-9);
+  }
+
+  .pr-player {
+    border-radius: var(--radius-l);
+  }
+
+  .pr-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pr-meta__title {
+    font-size: var(--text-lg);
+  }
+}

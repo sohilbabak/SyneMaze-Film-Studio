@@ -1,0 +1,54 @@
+# Workspace root: an allow-list. The root also holds private material that must never be
+# committed, so every root entry is ignored unless it is named here. A new root file or
+# folder that belongs in the repository gets its own line.
+/*
+!/apps/
+!/packages/
+!/docs/
+!/.gitignore
+!/.nvmrc
+!/.env.example
+!/AGENTS.md
+!/README.md
+!/IMPLEMENTATION_PLAN.md
+!/LICENSE
+!/package.json
+!/pnpm-lock.yaml
+!/pnpm-workspace.yaml
+!/tsconfig.base.json
+!/playwright.config.ts
+!/vitest.config.ts
+!/docker-compose.yml
+
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Runtime data and local artifacts
+.data/
+.storage/
+tmp/
+exports/
+*.log
+
+# Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/*.local.json
+
+# Private legacy/submission content must never be copied into app public trees.
+apps/**/public/private/
+apps/**/public/submission/
+
+# TypeScript incremental build info
+*.tsbuildinfo

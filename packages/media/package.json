@@ -1,0 +1,9 @@
+{
+  "name": "@synemaze/media",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": { "@synemaze/core": "workspace:*" },
+  "devDependencies": { "typescript": "^5.9.2", "vitest": "^3.2.4" }
+}

@@ -1,0 +1,248 @@
+/* Workspace assets. Class prefix as-. See README.md. */
+
+.as {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.as-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 70ch;
+  margin-top: calc(-1 * var(--space-3));
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.as-note__icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15em;
+  color: var(--info);
+}
+
+/* Flex, not grid: when the inspector is closed the cards take the whole width. */
+.as-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.as-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ---------- Card ---------- */
+
+.as-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-l);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* The chosen card: a gold ring drawn over the picture, plus aria-pressed for assistive tech.
+   MediaFrame draws --ui-media-ring; the Brand Kit tile below draws the same value. */
+.as-card:hover {
+  --ui-media-ring: inset 0 0 0 1px var(--line-strong);
+}
+
+.as-card[aria-pressed="true"] {
+  --ui-media-ring: inset 0 0 0 2px var(--accent);
+}
+
+/* Drawn above the name, read after it: the card's accessible name starts with the asset.
+   An overline on a still, so it takes the primary text colour (the grey dips under 4.5:1). */
+.as-card__kind {
+  order: -1;
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.as-card__name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.as-card__meta {
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+/* ---------- Brand kit tile: no still; the lockup and swatch inside the safe margin ---------- */
+
+.as-brand {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: var(--surface-1);
+}
+
+.as-brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--ui-media-ring, inset 0 0 0 1px var(--line));
+  pointer-events: none;
+  transition: box-shadow var(--dur-1) var(--ease);
+}
+
+/* The safe-margin diagram: the 5% the kit keeps clear, with corner marks like a camera guide. */
+.as-brand__safe {
+  position: absolute;
+  inset: 5%;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-s);
+  background:
+    linear-gradient(var(--text-2), var(--text-2)) top left / var(--space-3) 1px,
+    linear-gradient(var(--text-2), var(--text-2)) top left / 1px var(--space-3),
+    linear-gradient(var(--text-2), var(--text-2)) bottom right / var(--space-3)
+      1px,
+    linear-gradient(var(--text-2), var(--text-2)) bottom right / 1px
+      var(--space-3);
+  background-repeat: no-repeat;
+}
+
+/* The lockup with the kit's gold under it, in the space above the card's text. */
+.as-brand__art {
+  position: absolute;
+  inset: 0 0 34%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.as-brand__swatch {
+  width: 4.5rem;
+  height: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.as-brand__body {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: clamp(var(--space-4), 4%, var(--space-7));
+  color: var(--text);
+}
+
+/* ---------- Inspector ---------- */
+
+.as-inspector {
+  display: grid;
+  flex: none;
+  gap: var(--space-4);
+  width: 24rem;
+  position: sticky;
+  top: var(--space-10);
+  /* Clears a sticky top bar when the inspector is scrolled into view on a phone. */
+  scroll-margin-top: var(--space-10);
+}
+
+.as-inspector__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.as-inspector__title {
+  padding-top: var(--space-1);
+  font-size: var(--text-2xl);
+}
+
+.as-inspector .as-brand {
+  aspect-ratio: 16 / 9;
+}
+
+.as-inspector .as-brand__art {
+  inset: 0;
+}
+
+.as-inspector__meta {
+  font-weight: 600;
+}
+
+.as-facts {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.as-facts__item {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.as-facts__term {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.as-facts__value {
+  margin: 0;
+}
+
+.as-facts__value--rights {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.as-facts__icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15em;
+  color: var(--ok);
+}
+
+@media (max-width: 64rem) {
+  .as-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .as-inspector {
+    width: auto;
+    position: static;
+  }
+}
+
+@media (max-width: 40rem) {
+  .as-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .as-card__name {
+    font-size: var(--text-md);
+  }
+
+  .as-card__meta {
+    font-size: var(--text-xs);
+  }
+}

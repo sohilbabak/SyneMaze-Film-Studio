@@ -1,0 +1,158 @@
+/* Admin health. Class prefix ad-. */
+
+.ad-page {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-8) var(--space-10);
+}
+
+/* ---------- Service cards ---------- */
+
+.ad-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.ad-service {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ad-service__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.ad-service__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--text-2);
+}
+
+.ad-service__note {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Providers and usage ---------- */
+
+.ad-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.ad-head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ad-head__title {
+  font-size: var(--text-xl);
+}
+
+.ad-head__body {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ad-providers {
+  display: grid;
+}
+
+/* One provider per row: name and state on the first line, kind and model under them. */
+.ad-provider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.ad-provider__name {
+  font-weight: 600;
+}
+
+.ad-provider__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  grid-column: 1 / -1;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ad-provider__model {
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.ad-usage {
+  display: grid;
+}
+
+.ad-usage__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.ad-usage__label {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ad-usage__value {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "Not measured" is a statement, not a figure: it does not get the figure's size. */
+.ad-usage__value--none {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.ad-usage__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-xs);
+}
+
+.ad-usage__note-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--info);
+}
+
+@media (max-width: 64rem) {
+  .ad-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .ad-page {
+    padding-block: var(--space-6) var(--space-9);
+  }
+}

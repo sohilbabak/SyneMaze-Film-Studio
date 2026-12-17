@@ -1,0 +1,475 @@
+/* Layout for the dev-only /design-system preview. Loaded by that route only. */
+
+.ui-ds {
+  display: grid;
+  gap: var(--space-10);
+  padding-block: var(--space-9) var(--space-10);
+}
+
+.ui-ds-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.ui-ds-lead {
+  max-width: 48ch;
+  color: var(--text-2);
+  font-size: var(--text-lg);
+}
+
+.ui-ds-section {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.ui-ds-section__head {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.ui-ds-note {
+  max-width: 76ch;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ui-ds-label {
+  color: var(--text-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.ui-ds-demo {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ui-ds-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  gap: var(--space-6);
+}
+
+/* Surfaces */
+
+.ui-ds-elevation {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+
+.ui-ds-elevation__step {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-height: 12rem;
+  padding: var(--space-5);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ui-ds-elevation__lines {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-5);
+}
+
+.ui-ds-line {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.ui-ds-line--strong {
+  border-color: var(--line-strong);
+}
+
+/* Text */
+
+.ui-ds-texts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.ui-ds-text {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: var(--radius-l);
+  background: var(--surface-3);
+}
+
+.ui-ds-text__sample {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.ui-ds-text__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+/* Swatches */
+
+.ui-ds-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.ui-ds-swatch {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.ui-ds-swatch__chip {
+  width: 100%;
+  height: 4rem;
+  margin-bottom: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+
+/* Type */
+
+.ui-ds-faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.ui-ds-face {
+  margin-block: var(--space-3);
+  font-size: var(--text-xl);
+  line-height: 1.35;
+}
+
+.ui-ds-face--mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+}
+
+.ui-ds-face--display {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.ui-ds-scale {
+  display: grid;
+}
+
+.ui-ds-scale__row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-5);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.ui-ds-scale__meta {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text-2);
+  font-size: var(--text-xs);
+}
+
+.ui-ds-scale__sample {
+  line-height: 1.4;
+}
+
+.ui-ds-scale__sample--display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Shape, space, depth */
+
+.ui-ds-shapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: var(--space-5);
+}
+
+.ui-ds-shape {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.ui-ds-shape__box {
+  width: 100%;
+  height: 5rem;
+  margin-bottom: var(--space-2);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+}
+
+.ui-ds-shape__box--raised {
+  border-color: var(--line);
+  border-radius: var(--radius-l);
+}
+
+.ui-ds-spaces {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(5, auto);
+  justify-content: start;
+  gap: var(--space-2) var(--space-10);
+}
+
+.ui-ds-space {
+  display: grid;
+  grid-template-columns: 5rem 6.5rem auto;
+  align-items: center;
+  justify-content: start;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.ui-ds-space__bar {
+  height: var(--space-3);
+  border-radius: 2px;
+  background: var(--text);
+}
+
+/* State matrix */
+
+.ui-ds-states {
+  display: grid;
+  grid-template-columns: 7rem repeat(4, max-content);
+  align-items: center;
+  justify-items: start;
+  gap: var(--space-5) var(--space-7);
+  overflow-x: auto;
+  padding: var(--space-2) var(--space-1);
+}
+
+/* Forced states, so a screenshot shows them. They repeat what :hover and :focus-visible do. */
+.ui-ds-hover.ui-button {
+  background: var(--ui-bg-hover);
+  color: var(--ui-fg-hover);
+}
+
+.ui-ds-hover.ui-chip,
+.ui-ds-hover.ui-card {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.ui-ds-hover.ui-tab {
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--line-strong);
+}
+
+.ui-ds-focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ui-ds-focus.ui-tab {
+  outline-offset: -2px;
+}
+
+.ui-ds-focus.ui-input,
+.ui-ds-focus.ui-select,
+.ui-ds-focus.ui-textarea {
+  border-color: var(--accent);
+  outline-offset: 0;
+}
+
+.ui-ds-running {
+  color: var(--accent);
+}
+
+/* Fields */
+
+.ui-ds-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  align-items: start;
+  gap: var(--space-5);
+}
+
+/* The remaining tokens: name, value, use. */
+.ui-ds-rows {
+  display: grid;
+}
+
+.ui-ds-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 16rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+/* Backdrop, boxed */
+
+.ui-ds-stage {
+  position: relative;
+  height: 6rem;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--surface-3) 0 10px,
+    var(--surface-2) 10px 20px
+  );
+}
+
+.ui-ds-stage .ui-backdrop {
+  position: absolute;
+  z-index: 0;
+}
+
+.ui-ds-stage__panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 45%;
+  border-left: 1px solid var(--line-strong);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ui-ds-narrow {
+  max-width: 60rem;
+}
+
+/* Media */
+
+.ui-ds-media-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.ui-ds-media-body {
+  max-width: 48ch;
+  font-size: var(--text-sm);
+}
+
+.ui-ds-media-card {
+  display: block;
+  border-radius: var(--radius-l);
+  color: var(--text);
+}
+
+.ui-ds-media-ratios {
+  display: grid;
+  grid-template-columns: 2.4fr 1.25fr 1.25fr 0.8fr;
+  align-items: start;
+  gap: var(--space-5);
+}
+
+/* Filmstrip size: Production shows the four takes at about 220 px wide each. */
+.ui-ds-media-takes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 13.75rem));
+  gap: var(--space-4);
+}
+
+.ui-ds-media-badges {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (max-width: 64rem) {
+  .ui-ds-media-ratios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ui-ds-media-takes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Stand-in for the landing hero: the faint plum glow the spec keeps behind hero areas. */
+.ui-ds-hero {
+  padding: clamp(var(--space-5), 6vw, var(--space-10))
+    clamp(var(--space-4), 8vw, 9rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(60% 90% at 78% 8%, rgb(88 40 96 / 0.5), transparent 70%),
+    radial-gradient(
+      50% 80% at 12% 100%,
+      rgb(239 185 63 / 0.1),
+      transparent 70%
+    ),
+    var(--bg);
+}
+
+@media (max-width: 40rem) {
+  .ui-ds {
+    gap: var(--space-9);
+    padding-block: var(--space-7) var(--space-9);
+  }
+
+  .ui-ds-elevation {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ui-ds-elevation__step {
+    min-height: 10rem;
+    padding: var(--space-4);
+  }
+
+  .ui-ds-spaces {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+  }
+
+  .ui-ds-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ui-ds-scale__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .ui-ds-scale__meta {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .ui-ds-states {
+    grid-template-columns: 5.5rem repeat(4, max-content);
+    gap: var(--space-4) var(--space-5);
+  }
+}

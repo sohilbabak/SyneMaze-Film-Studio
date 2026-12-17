@@ -1,0 +1,947 @@
+/* Landing page. Class prefix lp-. See README.md. */
+
+.lp-page {
+  --lp-nav-h: 4.5rem;
+}
+
+/* ---------- Nav ---------- */
+
+/* Sticky and translucent: over the hero the still shows through, further down the page does. */
+.lp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  box-shadow: inset 0 -1px 0 var(--line);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.lp-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: var(--lp-nav-h);
+}
+
+/* The section links give way first: when the row runs short they scroll sideways inside
+   the nav, so the page itself never grows wider than the screen. */
+.lp-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  margin-inline-start: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lp-nav__links::-webkit-scrollbar {
+  display: none;
+}
+
+.lp-nav__link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-s);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  /* The strip scrolls, so a ring outside the link would be cut off. */
+  outline-offset: -2px;
+  transition: color var(--dur-1) var(--ease);
+}
+
+.lp-nav__link:hover {
+  color: var(--text);
+}
+
+.lp-nav__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------- Hero ---------- */
+
+/* The still runs up behind the nav and fades into the page at the bottom. */
+.lp-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 60rem);
+  margin-top: calc(-1 * var(--lp-nav-h));
+  padding-top: var(--lp-nav-h);
+  overflow: hidden;
+}
+
+/* The box of the full-bleed still (a bleed MediaFrame). It clips the zoom below, which
+   scales the whole frame. */
+.lp-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+/* Dark on the left for the copy and the prompt box; the lighthouse stays clear on the right. */
+.lp-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--bg), transparent 30%),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--bg) 88%, transparent),
+      color-mix(in srgb, var(--bg) 62%, transparent) 40%,
+      transparent 72%
+    );
+}
+
+.lp-hero__inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+  padding-block: var(--space-9) var(--space-7);
+}
+
+.lp-hero__title {
+  max-width: 10.5em;
+}
+
+.lp-hero__body {
+  max-width: 46rem;
+  color: var(--text);
+  font-size: var(--text-xl);
+  line-height: 1.4;
+}
+
+.lp-hero__prompt {
+  width: min(100%, 46rem);
+  margin-top: var(--space-4);
+}
+
+.lp-hero__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: var(--space-6);
+}
+
+.lp-hero__credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+/* "Watch the demo": its own line above the prompt box, not stretched across the column. */
+.lp-hero__demo {
+  align-self: flex-start;
+}
+
+/* The slow zoom on the hero still: one push that settles and then holds. It does not loop,
+   because a still that never rests keeps the blurred prompt box above it repainting. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-hero__still {
+    animation: lp-settle calc(var(--dur-2) * 32) var(--ease) both;
+  }
+}
+
+@keyframes lp-settle {
+  from {
+    scale: 1.08;
+  }
+}
+
+/* ---------- Sections and headings ---------- */
+
+.lp-section {
+  margin-top: clamp(var(--space-9), 8vw, calc(var(--space-10) * 1.5));
+  scroll-margin-top: calc(var(--lp-nav-h) + var(--space-6));
+}
+
+.lp-heading {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 44rem;
+}
+
+.lp-heading--center {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.lp-heading--wide {
+  max-width: 58rem;
+}
+
+.lp-heading__title {
+  font-size: var(--text-4xl);
+  line-height: 1.05;
+}
+
+.lp-heading__body {
+  max-width: 38rem;
+  color: var(--text-2);
+  font-size: var(--text-lg);
+}
+
+/* ---------- Featured row ---------- */
+
+.lp-featured__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.lp-featured__controls {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+/* Full width: the first card lines up with the page content, the rest run off the edge. */
+.lp-featured__track {
+  --lp-edge: max(
+    var(--gutter),
+    calc((100% - var(--page-max)) / 2 + var(--gutter))
+  );
+  margin-top: var(--space-7);
+  padding: var(--space-1) var(--lp-edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--lp-edge);
+  scrollbar-width: none;
+  /* The row spans the viewport, so a ring outside it would be cut off. */
+  outline-offset: -2px;
+}
+
+.lp-featured__track::-webkit-scrollbar {
+  display: none;
+}
+
+.lp-featured__list {
+  display: flex;
+  gap: var(--space-5);
+  width: max-content;
+}
+
+.lp-featured__item {
+  flex: none;
+  width: clamp(18rem, 44vw, 42rem);
+  scroll-snap-align: start;
+}
+
+.lp-featured__code {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.lp-featured__title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.lp-featured__scene {
+  font-size: var(--text-sm);
+}
+
+/* ---------- What are you making? ---------- */
+
+.lp-formats {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* ---------- Sample productions ---------- */
+
+.lp-samples {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-7) var(--space-6);
+}
+
+.lp-samples__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* A mosaic on fixed rows: a tile takes one cell, a tall one two rows, a wide one two columns,
+   the big one four cells. */
+.lp-gallery {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(12rem, 17vw, 16rem);
+  grid-auto-flow: dense;
+  gap: var(--space-4);
+}
+
+.lp-gallery__item {
+  min-width: 0;
+}
+
+.lp-gallery__item--tall {
+  grid-row: span 2;
+}
+
+.lp-gallery__item--wide {
+  grid-column: span 2;
+}
+
+.lp-gallery__item--big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.lp-tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-l);
+  background: none;
+  color: var(--text);
+  text-align: start;
+}
+
+.lp-tile__frame {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.lp-tile:hover {
+  --ui-media-ring: inset 0 0 0 1px var(--line-strong);
+}
+
+.lp-tile__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.lp-gallery__item--big .lp-tile__title {
+  font-size: var(--text-2xl);
+}
+
+.lp-tile__meta {
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+/* ---------- Workflow ---------- */
+
+.lp-workflow {
+  display: grid;
+  gap: clamp(var(--space-8), 6vw, var(--space-10));
+}
+
+.lp-steps {
+  display: grid;
+  gap: clamp(var(--space-9), 7vw, calc(var(--space-10) * 1.25));
+}
+
+/* Picture and text side by side, swapping sides on every second step. */
+.lp-step {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 6vw, calc(var(--space-10) * 1.25));
+}
+
+.lp-step:nth-child(even) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.lp-step:nth-child(even) .lp-step__media {
+  order: 2;
+}
+
+.lp-step__figure {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lp-step__grid {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* One large still and two beside it: the small ones set the row height. */
+.lp-step__grid--takes {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.lp-step__take--main {
+  grid-row: span 2;
+}
+
+.lp-step__fill {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.lp-step__grid--timeline {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lp-step__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.lp-step__text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.lp-step__number {
+  color: var(--text-2);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lp-step__title {
+  font-size: var(--text-3xl);
+}
+
+.lp-step__body {
+  max-width: 30rem;
+  color: var(--text-2);
+  font-size: var(--text-lg);
+}
+
+/* ---------- Provenance ---------- */
+
+.lp-provenance__panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(var(--space-9), 7vw, calc(var(--space-10) * 1.25))
+    clamp(var(--space-5), 5vw, var(--space-10));
+  border-radius: var(--radius-xl);
+}
+
+.lp-provenance__still {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  aspect-ratio: auto;
+  border-radius: inherit;
+}
+
+/* Puts the lit ship in the open water under the copy, clear of the text. */
+.lp-provenance__still {
+  --ui-media-focus: 50% 0;
+}
+
+.lp-provenance__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--bg) 72%, transparent),
+    color-mix(in srgb, var(--bg) 20%, transparent)
+  );
+}
+
+.lp-provenance__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(var(--space-7), 6vw, var(--space-10));
+}
+
+.lp-provenance__cta {
+  margin-top: var(--space-3);
+}
+
+.lp-provenance__credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  font-size: var(--text-sm);
+}
+
+.lp-legend {
+  display: grid;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--surface-1) 84%, transparent);
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(24px) saturate(1.3);
+}
+
+.lp-legend__row {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+}
+
+.lp-legend__row + .lp-legend__row {
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Footer ---------- */
+
+.lp-footer {
+  margin-top: clamp(var(--space-9), 8vw, calc(var(--space-10) * 1.5));
+  border-top: 1px solid var(--line);
+}
+
+.lp-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+}
+
+.lp-footer__brand {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.lp-footer__line {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.lp-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
+}
+
+.lp-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease);
+}
+
+.lp-footer__link:hover {
+  color: var(--text);
+}
+
+/* ---------- Dialog (sample viewer, media credits) ---------- */
+
+.lp-dialog {
+  width: min(100% - var(--space-7), 60rem);
+  max-width: none;
+  max-height: min(100dvh - var(--space-7), 56rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
+  color: var(--text);
+  box-shadow: var(--shadow-2);
+}
+
+/* Only when open: a closed dialog must keep its display: none. */
+.lp-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: lp-rise var(--dur-2) var(--ease);
+}
+
+.lp-dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-3);
+  }
+}
+
+.lp-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5) var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-dialog__titles {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.lp-dialog__title {
+  font-size: var(--text-2xl);
+}
+
+.lp-dialog__meta {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.lp-dialog__note {
+  max-width: 44rem;
+  color: var(--text-2);
+}
+
+.lp-dialog__body {
+  padding: var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* The body is clipped by the dialog, so its ring is drawn inside. */
+  outline-offset: -2px;
+}
+
+.lp-viewer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.lp-viewer__item:first-child {
+  grid-column: 1 / -1;
+}
+
+/* A production with one still: keep a portrait poster from filling the whole dialog. */
+.lp-viewer__item:only-child {
+  justify-self: center;
+  width: min(100%, 30rem);
+}
+
+.lp-viewer__figure {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lp-viewer__caption {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.lp-credits {
+  display: grid;
+}
+
+.lp-credits__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-6);
+  padding-block: var(--space-2);
+}
+
+.lp-credits__item + .lp-credits__item {
+  border-top: 1px solid var(--line);
+}
+
+.lp-credits__what {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.lp-credits__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  border-radius: var(--radius-s);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.lp-credits__icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The demo recording, then its steps as text and the way in. */
+.lp-demo {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.lp-demo__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--bg);
+}
+
+.lp-demo__title {
+  font-size: var(--text-lg);
+}
+
+.lp-demo__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+  width: 100%;
+}
+
+.lp-demo__step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-1) var(--space-3);
+}
+
+.lp-demo__number {
+  grid-row: span 2;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lp-demo__step-title {
+  font-weight: 600;
+}
+
+.lp-demo__step-body {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Tablets and small laptops ---------- */
+
+@media (max-width: 64rem) {
+  /* No room for copy beside the lighthouse: the still becomes a band at the top, and the
+     copy starts under the light. */
+  .lp-hero {
+    min-height: 0;
+  }
+
+  .lp-hero__media,
+  .lp-hero__shade {
+    bottom: auto;
+    height: clamp(21rem, 52vw, 30rem);
+  }
+
+  .lp-hero__shade {
+    background: linear-gradient(
+      to top,
+      var(--bg),
+      color-mix(in srgb, var(--bg) 50%, transparent) 30%,
+      transparent 55%
+    );
+  }
+
+  /* The caption stays on the still it labels: under the lighthouse, above the headline. */
+  .lp-hero__foot {
+    order: -1;
+    justify-content: flex-start;
+    margin-top: clamp(8rem, 26vw, 13rem);
+    padding-bottom: 0;
+  }
+
+  .lp-hero__inner {
+    justify-content: flex-start;
+    padding-block: var(--space-4) var(--space-7);
+  }
+
+  /* The fade says the link strip scrolls; the padding lets the last link clear it. */
+  .lp-nav__links {
+    padding-inline-end: var(--space-5);
+    mask-image: linear-gradient(to left, transparent, black var(--space-5));
+  }
+
+  .lp-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(9.5rem, 26vw, 16rem);
+  }
+
+  .lp-step,
+  .lp-step:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-step:nth-child(even) .lp-step__media {
+    order: 0;
+  }
+
+  .lp-provenance__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-demo__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 40rem) {
+  /* Two rows: brand and actions, then the section links in a strip of their own. */
+  .lp-page {
+    --lp-nav-h: 6.25rem;
+  }
+
+  .lp-nav__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 3.5rem 2.75rem;
+    gap: 0 var(--space-3);
+  }
+
+  .lp-nav__links {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    /* The first link's text lines up with the brand above it. */
+    margin-inline: calc(-1 * var(--space-3)) 0;
+    box-shadow: inset 0 1px 0 var(--line);
+  }
+
+  .lp-hero__inner {
+    gap: var(--space-4);
+    padding-bottom: var(--space-6);
+  }
+
+  .lp-hero__body {
+    font-size: var(--text-lg);
+  }
+
+  .lp-hero__prompt {
+    margin-top: var(--space-2);
+  }
+
+  .lp-heading__title {
+    font-size: var(--text-3xl);
+  }
+
+  .lp-featured__controls {
+    display: none;
+  }
+
+  .lp-featured__track {
+    margin-top: var(--space-6);
+  }
+
+  .lp-featured__list {
+    gap: var(--space-3);
+  }
+
+  .lp-featured__item {
+    width: 84vw;
+  }
+
+  .lp-featured__title {
+    font-size: var(--text-xl);
+  }
+
+  .lp-samples {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .lp-gallery {
+    grid-auto-rows: 11rem;
+    gap: var(--space-3);
+  }
+
+  .lp-tile__title,
+  .lp-gallery__item--big .lp-tile__title {
+    font-size: var(--text-md);
+  }
+
+  .lp-step__title {
+    font-size: var(--text-2xl);
+  }
+
+  /* The panel is tall and narrow here: show open water, the ship would sit under the text. */
+  .lp-provenance__still {
+    --ui-media-focus: 15% 0;
+  }
+
+  .lp-legend__row {
+    padding: var(--space-4);
+  }
+
+  .lp-footer__inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lp-dialog__head {
+    padding: var(--space-4);
+  }
+
+  .lp-dialog__title {
+    font-size: var(--text-xl);
+  }
+
+  .lp-dialog__body {
+    padding: var(--space-4);
+  }
+
+  .lp-viewer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-credits__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-demo__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

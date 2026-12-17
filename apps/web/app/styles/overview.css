@@ -1,0 +1,292 @@
+/* Workspace overview. Class prefix ov-. See README.md. */
+
+.ov {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* ---------- The one-time note after Create project ---------- */
+
+/* The title and the live region that holds the note: no gap, so an empty region adds nothing. */
+.ov-head {
+  display: grid;
+  min-width: 0;
+}
+
+.ov-ack {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface-1);
+}
+
+.ov-ack__icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--info);
+}
+
+.ov-ack__text {
+  flex: 1;
+  font-size: var(--text-sm);
+}
+
+/* ---------- Still with the logline, beside where the film stands ---------- */
+
+.ov-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(20rem, 1fr);
+  gap: var(--space-6);
+}
+
+/* Fills the height of the progress panel beside it instead of keeping a ratio. */
+.ov-hero {
+  aspect-ratio: auto;
+  min-height: 26rem;
+  border-radius: var(--radius-xl);
+}
+
+/* An overline on the still: the primary text colour, so it holds over bright pixels. */
+.ov-hero__label {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.ov-hero__logline {
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-xl), 1rem + 1.2vw, var(--text-2xl));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.ov-hero__facts {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ov-flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ov-flow__title {
+  font-size: var(--text-lg);
+}
+
+.ov-flow__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  color: var(--text-2);
+}
+
+.ov-flow__percent {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ov-steps {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ov-step {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.25rem;
+  color: var(--text-2);
+}
+
+.ov-step__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.ov-step__label {
+  color: var(--text);
+}
+
+.ov-step__state {
+  font-size: var(--text-sm);
+}
+
+.ov-step--done .ov-step__icon {
+  color: var(--ok);
+}
+
+.ov-step--current .ov-step__label {
+  font-weight: 600;
+}
+
+.ov-step--next .ov-step__label {
+  color: var(--text-2);
+}
+
+.ov-next {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.ov-next__body {
+  color: var(--text-2);
+}
+
+/* ---------- The parts of the film ---------- */
+
+.ov-section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ov-section__title {
+  font-size: var(--text-xl);
+}
+
+.ov-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.ov-card {
+  display: block;
+  border-radius: var(--radius-l);
+  color: var(--text);
+}
+
+.ov-card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.ov-card__arrow {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: translate var(--dur-1) var(--ease);
+}
+
+.ov-card:hover .ov-card__arrow,
+.ov-card:focus-visible .ov-card__arrow {
+  translate: var(--space-1) 0;
+}
+
+.ov-card__meta {
+  font-size: var(--text-sm);
+}
+
+/* ---------- Open review note ---------- */
+
+.ov-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-4) var(--space-5);
+}
+
+.ov-note__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--text-2);
+}
+
+.ov-note__text {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ov-note__title {
+  font-size: var(--text-lg);
+}
+
+.ov-note__quote {
+  max-width: 68ch;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.ov-note__by {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.ov-note__side {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-3);
+}
+
+@media (max-width: 64rem) {
+  .ov-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ov-hero {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .ov-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .ov {
+    gap: var(--space-7);
+  }
+
+  /* Tall on a phone, so the logline has room on the picture. */
+  .ov-hero {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-l);
+  }
+
+  .ov-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .ov-note {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ov-note__icon {
+    display: none;
+  }
+
+  .ov-note__side {
+    justify-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-card:hover .ov-card__arrow,
+  .ov-card:focus-visible .ov-card__arrow {
+    translate: none;
+  }
+}

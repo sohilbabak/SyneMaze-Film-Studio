@@ -1,0 +1,264 @@
+/* MediaFrame, ProvenanceBadge and FormatTiles. Class prefix ui-. See README.md, section Media.
+   Area CSS never selects inside a frame. It sets these on the frame's own class or on an
+   ancestor:
+     --ui-media-ring   the line drawn over the picture (a box-shadow), hairline by default
+     --ui-media-zoom   the picture's scale on hover, for a frame that is not inside the link
+     --ui-media-focus  the crop's focal point, on the frame's own class only
+     --ui-media-scrim-depth  extra darkness over the scrim's lower half (0% by default) */
+
+/* ---------- MediaFrame ---------- */
+
+.ui-media {
+  /* Identity filters, so the grade and the take can be stacked in one filter list. */
+  --ui-grade: saturate(1);
+  --ui-take: saturate(1);
+  display: block;
+  position: relative;
+  /* Keeps the zoomed image inside the rounded corners while it transitions (Safari). */
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: var(--ui-media-ratio, 16 / 9);
+  border-radius: var(--radius-l);
+  background: var(--surface-2);
+  /* The slot's focal point is set inline; an area class on the frame may override it. */
+  --ui-media-focus: var(--ui-media-slot-focus, 50% 50%);
+}
+
+/* The hairline is drawn above the picture, so it holds on bright and dark stills alike. */
+.ui-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: var(--ui-media-ring, inset 0 0 0 1px var(--line));
+  pointer-events: none;
+  transition: box-shadow var(--dur-1) var(--ease);
+}
+
+/* Fills its positioned parent instead of keeping a ratio: no corners, no line. */
+.ui-media--bleed {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.ui-media--bleed::after {
+  content: none;
+}
+
+/* next/image `fill` sets the position and size inline; this sets the crop and the look. */
+.ui-media__img {
+  object-fit: cover;
+  /* The slot's focal point (media.ts `focus`, set inline): the crop keeps it in frame, and the
+     takes and the hover zoom grow around it. */
+  object-position: var(--ui-media-focus, 50% 50%);
+  transform-origin: var(--ui-media-focus, 50% 50%);
+  /* A take's framing (media.ts takeTransform, set inline on the frame). */
+  transform: var(--ui-media-take, none);
+  /* The slot's exposure lift (media.ts `exposure`, set inline) for a still too dark to read
+     small; 1 for every other slot. */
+  filter: var(--ui-grade) var(--ui-take)
+    brightness(var(--ui-media-exposure, 1));
+  transition: scale calc(var(--dur-2) * 3) var(--ease);
+}
+
+/* One film look across photographers: a little less colour, a little more contrast.
+   media-frame.tsx leaves it off the legacy keyframes and the daylight stills. */
+.ui-media--graded {
+  --ui-grade: saturate(0.84) contrast(1.06) brightness(0.96);
+}
+
+/* Takes b to d: the same still in another framing (media.ts takeWindow) and regraded, so a
+   mock variant reads as another take of the same shot. Take a is the still as shot.
+   b: tighter on the middle of the frame, warmer light. c: tight on the bottom-left corner,
+   cooler and dimmer. d: tight along the top, across from the focal point, harder contrast. */
+.ui-media--take-b {
+  --ui-take: sepia(0.16) saturate(1.12) brightness(1.06);
+}
+
+.ui-media--take-c {
+  --ui-take: saturate(0.72) brightness(0.92) contrast(1.04);
+}
+
+.ui-media--take-d {
+  --ui-take: contrast(1.16) brightness(0.9) saturate(0.92);
+}
+
+/* Missing or broken file: a quiet gradient in place of the picture. The badge stays. */
+.ui-media--fallback .ui-media__img {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 18% 0%, var(--surface-3), transparent 62%),
+    linear-gradient(160deg, var(--surface-2), var(--surface-1) 75%);
+}
+
+/* Bottom gradient for text on the picture. Never shorter than about 11rem, so the text
+   on a small frame stays covered; a tall frame gets the percentage. --ui-media-scrim-depth
+   (0% by default) lays that much more --bg over its lower half, for text on bright stills. */
+.ui-media__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--bg) var(--ui-media-scrim-depth, 0%), transparent)
+        max(55%, 8.5rem),
+      transparent max(80%, 12rem)
+    ),
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--bg) 92%, transparent),
+      color-mix(in srgb, var(--bg) 70%, transparent) max(30%, 5rem),
+      color-mix(in srgb, var(--bg) 30%, transparent) max(55%, 8.5rem),
+      transparent max(80%, 12rem)
+    );
+  pointer-events: none;
+}
+
+/* Children sit on the picture, pinned to the bottom. */
+.ui-media__body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: clamp(var(--space-4), 4%, var(--space-7));
+  color: var(--text);
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.ui-media__badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 4;
+  display: flex;
+  max-width: calc(100% - var(--space-6));
+}
+
+/* A slow zoom when the frame is part of a link or button. Static frames never move. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-media__img {
+    scale: var(--ui-media-zoom, none);
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .ui-media {
+    --ui-media-zoom: 1.04;
+  }
+}
+
+/* ---------- ProvenanceBadge ---------- */
+
+.ui-provenance {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  color: var(--text);
+  text-shadow: none;
+  backdrop-filter: blur(8px);
+}
+
+.ui-provenance .lucide {
+  color: var(--info);
+}
+
+/* ---------- FormatTiles ---------- */
+
+.ui-formats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.ui-formats__item {
+  min-width: 0;
+}
+
+.ui-format {
+  display: block;
+  border-radius: var(--radius-l);
+  color: var(--text);
+}
+
+.ui-format:hover {
+  --ui-media-ring: inset 0 0 0 1px var(--line-strong);
+}
+
+.ui-format__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.ui-format__title .lucide {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: translate var(--dur-1) var(--ease);
+}
+
+.ui-format:hover .ui-format__title .lucide,
+.ui-format:focus-visible .ui-format__title .lucide {
+  translate: var(--space-1) 0;
+}
+
+/* Always two lines tall, so the titles of a row line up when one description wraps. */
+.ui-format__desc {
+  max-width: 34ch;
+  min-height: 2.8em;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.ui-formats--studio .ui-format__title {
+  font-size: var(--text-lg);
+}
+
+/* Narrower than four across: one row that scrolls sideways, the next tile peeking in.
+   The padding keeps the focus ring inside the scroller, which would clip it. */
+@media (max-width: 64rem) {
+  .ui-formats {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 17rem;
+    margin: calc(-1 * var(--space-1));
+    padding: var(--space-1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-1);
+    scrollbar-width: none;
+  }
+
+  .ui-formats::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ui-formats__item {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 40rem) {
+  .ui-formats {
+    grid-auto-columns: 78%;
+    gap: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-format:hover .ui-format__title .lucide,
+  .ui-format:focus-visible .ui-format__title .lucide {
+    translate: none;
+  }
+}

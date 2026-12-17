@@ -1,0 +1,239 @@
+/* Workspace storyboard. Class prefix sb-. See README.md. */
+
+.sb {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* ---------- Card: a still with the shot under it; the title link covers the whole card ---------- */
+
+.sb-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  border-radius: var(--radius-l);
+}
+
+.sb-card__frame-meta {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-card__body {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sb-card__scene,
+.sb-card__details {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.sb-card__title {
+  font-size: var(--text-xl);
+}
+
+/* The title's own box is a 44 px target too, not only the card it covers: padding grows the
+   line box and the matching negative margin keeps the layout where it was. */
+.sb-card__link {
+  --sb-link-pad: max(0px, (2.75rem - 1lh) / 2);
+  display: inline-block;
+  padding-block: var(--sb-link-pad);
+  margin-block: calc(-1 * var(--sb-link-pad));
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The link's hit area is the whole card. The arrows sit above it. */
+.sb-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+}
+
+/* The focus ring goes round the card, which is what the link opens. Without :has() the link
+   keeps its own ring. */
+@supports selector(:has(*)) {
+  .sb-card__link:focus-visible {
+    outline: none;
+  }
+
+  .sb-card:has(.sb-card__link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+.sb-card:hover .sb-card__link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The still is not inside the link, so the card asks for the frame's hover zoom itself. */
+.sb-card:hover {
+  --ui-media-ring: inset 0 0 0 1px var(--line-strong);
+  --ui-media-zoom: 1.04;
+}
+
+.sb-card__action {
+  max-width: 60ch;
+}
+
+.sb-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sb-card__order {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+
+.sb-shots {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* A reviewer's reason for the disabled reorder arrows, once above the board. */
+.sb-locked {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.sb-provenance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Grid ---------- */
+
+.sb-board--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: var(--space-8) var(--space-6);
+}
+
+/* Cards in a row share a height: the body takes the slack, so every foot lines up. */
+.sb-board--grid .sb-card {
+  grid-template-rows: auto 1fr auto;
+}
+
+/* ---------- List: one compact row per shot ---------- */
+
+.sb-board--list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sb-board--list .sb-card {
+  grid-template-columns: 12rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.sb-board--list .sb-card:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+.sb-board--list .sb-card__still {
+  border-radius: var(--radius-m);
+}
+
+.sb-board--list .sb-card__body {
+  gap: var(--space-1);
+}
+
+.sb-board--list .sb-card__title {
+  font-size: var(--text-lg);
+}
+
+.sb-board--list .sb-card__action,
+.sb-board--list .sb-card__details {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-board--list .sb-card__foot {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+@media (max-width: 64rem) {
+  .sb-board--list .sb-card__details {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .sb-board--grid {
+    gap: var(--space-7);
+  }
+
+  /* Still | title over status | the two arrows stacked: about 120 px a row. */
+  .sb-board--list .sb-card {
+    grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "still body order"
+      "still status order";
+    align-items: start;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .sb-board--list .sb-card__still {
+    grid-area: still;
+  }
+
+  .sb-board--list .sb-card__body {
+    grid-area: body;
+  }
+
+  .sb-board--list .sb-card__foot {
+    display: contents;
+  }
+
+  .sb-board--list .sb-card__status {
+    grid-area: status;
+    justify-self: start;
+  }
+
+  .sb-board--list .sb-card__order {
+    grid-area: order;
+    flex-direction: column;
+  }
+
+  .sb-board--list .sb-card__scene,
+  .sb-board--list .sb-card__action {
+    display: none;
+  }
+
+  .sb-board--list .sb-card__title {
+    font-size: var(--text-md);
+  }
+
+  .sb-board--list .sb-card__frame-meta {
+    font-size: var(--text-xs);
+  }
+}

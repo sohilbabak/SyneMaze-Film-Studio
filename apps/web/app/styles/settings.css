@@ -1,0 +1,151 @@
+/* Workspace settings: project details, team access and local mode. Class prefix se-. */
+
+.se-page {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-7) var(--space-10);
+}
+
+.se-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(20rem, 1fr);
+  align-items: start;
+  gap: var(--space-7);
+}
+
+.se-side {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+/* ---------- Details form ---------- */
+
+.se-details {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.se-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.se-details__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding-top: var(--space-2);
+}
+
+.se-saved {
+  display: flex;
+  flex: 1 1 16rem;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.se-saved__icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ok);
+}
+
+/* ---------- Team ---------- */
+
+.se-team,
+.se-local {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.se-members {
+  display: grid;
+}
+
+.se-member {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px var(--space-3);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.se-member__avatar {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.se-member__name {
+  font-weight: 600;
+}
+
+.se-member__role {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.se-member__access {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: var(--space-2);
+}
+
+/* ---------- Local mode ---------- */
+
+.se-local__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.se-local__name {
+  font-weight: 600;
+}
+
+.se-local__body {
+  color: var(--text);
+}
+
+.se-local__note {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 64rem) {
+  .se-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .se-page {
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-9);
+  }
+
+  .se-details__foot .ui-button {
+    width: 100%;
+  }
+}

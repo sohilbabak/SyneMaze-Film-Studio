@@ -1,0 +1,50 @@
+/* Not-found and error screens. Class prefix stt-. There is no loading screen: a loading.tsx
+   makes the route stream, and a streamed notFound() answers 200 instead of 404. */
+
+/* One centred block: a mark, the title, a sentence and the way back. */
+.stt-screen {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  min-height: 70dvh;
+  padding-block: var(--space-9);
+  text-align: center;
+}
+
+/* Outside the studio shell the block is the whole page. */
+.stt-screen--page {
+  min-height: 100dvh;
+}
+
+.stt-screen__mark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.stt-screen__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.stt-screen__title {
+  font-size: clamp(var(--text-2xl), 1.3rem + 1.5vw, var(--text-3xl));
+}
+
+.stt-screen__body {
+  max-width: 46ch;
+  color: var(--text-2);
+}
+
+.stt-screen__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

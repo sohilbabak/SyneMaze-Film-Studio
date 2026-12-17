@@ -1,0 +1,397 @@
+/* New-project wizard. Class prefix wz-. */
+
+.wz-page {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-7) var(--space-10);
+}
+
+/* ---------- Labelled progress ---------- */
+
+.wz-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: min(100%, 36rem);
+}
+
+/* The bar above each label is the progress; the mark and the weight say it without colour. */
+.wz-steps__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-top: var(--space-3);
+  border-top: 3px solid var(--surface-3);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.wz-steps__item--done {
+  border-top-color: var(--text-2);
+  color: var(--text);
+}
+
+.wz-steps__item--current {
+  border-top-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.wz-steps__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wz-steps__item--current .wz-steps__mark {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.wz-steps__check {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* ---------- Steps ---------- */
+
+.wz-form {
+  display: grid;
+  gap: var(--space-8);
+  width: min(100%, 44rem);
+  min-width: 0;
+}
+
+/* Step 1: room for four type cards in a row. */
+.wz-form--wide {
+  width: min(100%, 60rem);
+}
+
+.wz-step {
+  display: grid;
+  gap: var(--space-7);
+  min-width: 0;
+}
+
+/* The class sets display, which would otherwise beat the hidden attribute. */
+.wz-step[hidden] {
+  display: none;
+}
+
+.wz-heading {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.wz-heading__title {
+  font-size: clamp(var(--text-2xl), 1.3rem + 1.5vw, var(--text-3xl));
+}
+
+/* Focus is moved here by script after a step change; the title itself is not a control. */
+.wz-heading__title:focus {
+  outline: none;
+}
+
+.wz-heading__body {
+  max-width: 52ch;
+  color: var(--text-2);
+}
+
+/* ---------- Step 1: type cards ---------- */
+
+.wz-types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.wz-type {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-l);
+  background: none;
+  color: var(--text);
+  text-align: start;
+}
+
+.wz-type:hover {
+  --ui-media-ring: inset 0 0 0 1px var(--line-strong);
+}
+
+/* Chosen: a gold edge and the check mark in the corner. */
+.wz-type[aria-pressed="true"] {
+  --ui-media-ring: inset 0 0 0 2px var(--accent);
+}
+
+.wz-type__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.wz-type__desc {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+/* Hangs over the corner, clear of the provenance badge on a narrow card. */
+.wz-type__check {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  right: calc(-1 * var(--space-2));
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
+  color: var(--accent-ink);
+}
+
+.wz-type__check-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---------- Steps 2 and 3: fields ---------- */
+
+.wz-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.wz-fields--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wz-brief {
+  min-height: 10rem;
+}
+
+.wz-notice {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.wz-notice__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--info);
+}
+
+.wz-notice__text {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.wz-notice__title {
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+/* ---------- Step 4: rights ---------- */
+
+.wz-rights {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.wz-rights__icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--text-2);
+}
+
+.wz-rights__title {
+  font-size: var(--text-xl);
+}
+
+.wz-rights__body {
+  color: var(--text-2);
+}
+
+.wz-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease);
+}
+
+.wz-check:hover {
+  border-color: var(--text-3);
+}
+
+.wz-check__box {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0.1em 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.wz-check__text {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.wz-check__title {
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.wz-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.wz-rule {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.wz-rule__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.wz-rule__title {
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+/* ---------- Back, the demo note, Continue or Create ---------- */
+
+.wz-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.wz-footer__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.wz-footer__note-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--info);
+}
+
+.wz-footer__next {
+  margin-inline-start: auto;
+}
+
+.wz-footer__note + .wz-footer__next {
+  margin-inline-start: 0;
+}
+
+/* ---------- Narrower screens ---------- */
+
+/* Two by two; a wider crop keeps both rows on one screen. */
+@media (max-width: 64rem) {
+  .wz-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wz-type__frame {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 40rem) {
+  .wz-page {
+    gap: var(--space-7);
+    padding-block: var(--space-5) var(--space-9);
+  }
+
+  /* The mark sits above its label, so all four labels fit at 390 px in any language. */
+  .wz-steps__item {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: var(--text-xs);
+  }
+
+  .wz-types {
+    gap: var(--space-3);
+  }
+
+  /* Narrow tiles put two lines of text over the bright window of the drama still: a deeper
+     scrim keeps the titles at 4.5:1. */
+  .wz-type__frame {
+    --ui-media-scrim-depth: 20%;
+    aspect-ratio: 4 / 5;
+  }
+
+  .wz-fields,
+  .wz-rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wz-rights {
+    flex-direction: column;
+  }
+
+  /* The note takes its own line above the buttons. */
+  .wz-footer__note {
+    order: -1;
+    flex-basis: 100%;
+    align-items: flex-start;
+  }
+
+  .wz-footer__note + .wz-footer__next {
+    margin-inline-start: auto;
+  }
+}

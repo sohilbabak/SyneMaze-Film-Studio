@@ -1,0 +1,188 @@
+/* Workspace frame: project header and section tabs. Class prefix ws-. See README.md. */
+
+.ws {
+  padding-bottom: var(--space-10);
+}
+
+/* ---------- Header ---------- */
+
+.ws-head {
+  display: grid;
+  gap: var(--space-6);
+  padding-top: clamp(var(--space-5), 3vw, var(--space-8));
+}
+
+.ws-head__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* The poster keeps the project's ratio at a fixed height: its width shows the format. */
+.ws-poster {
+  flex: none;
+  height: 5.5rem;
+  width: auto;
+  border-radius: var(--radius-m);
+}
+
+.ws-head__text {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ws-head__title {
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.ws-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-md);
+}
+
+.ws-head__type {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ws-head__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ws-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-inline-start: auto;
+}
+
+/* A reviewer's actions: the two buttons, and under them the reason Export is disabled. The
+   reason spans both columns and adds no width (contain), so it wraps there and the header
+   keeps the creator's layout: the title is never squeezed. */
+.ws-head__actions--locked {
+  display: grid;
+  grid-template-columns: auto auto;
+}
+
+.ws-head__locked {
+  grid-column: 1 / -1;
+  contain: inline-size;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Tabs ---------- */
+
+/* Positioned, so the open tab's offsetLeft is measured from the strip (workspace.tsx). */
+.ws-tabs {
+  position: relative;
+  gap: var(--space-2);
+}
+
+.ws-tab {
+  min-height: 3rem;
+  font-size: var(--text-md);
+}
+
+/* The Turkish tab names run 40 px longer than the English ones, and the glossary fixes them:
+   slightly narrower tabs keep all ten in view at 1440 px, as in English. Narrower windows
+   scroll the strip in both languages. */
+html[lang="tr"] .ws-tab {
+  padding-inline: var(--space-3);
+}
+
+/* ---------- Body ---------- */
+
+.ws-body {
+  padding-top: clamp(var(--space-6), 3vw, var(--space-8));
+}
+
+/* A project with no demo data: its poster beside the empty state. */
+.ws-empty {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-6);
+}
+
+/* The poster takes its own ratio at a fixed height, but always leaves the empty state 20rem:
+   where that cuts it short, it crops instead of pushing the row wider than the page. */
+.ws-empty__poster {
+  flex: none;
+  height: min(34rem, 70vh);
+  width: auto;
+  max-width: calc(100% - 20rem - var(--space-6));
+  border-radius: var(--radius-xl);
+}
+
+.ws-empty > .ui-empty {
+  flex: 1;
+  min-width: 0;
+  align-content: center;
+}
+
+@media (max-width: 64rem) {
+  .ws-head__row {
+    flex-wrap: wrap;
+  }
+
+  .ws-head__text {
+    flex: 1 1 16rem;
+  }
+
+  .ws-head__actions {
+    margin-inline-start: 0;
+  }
+
+  /* The header already shows the poster; the empty state takes the width. */
+  .ws-empty__poster {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .ws-head {
+    gap: var(--space-4);
+  }
+
+  .ws-head__row {
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .ws-poster {
+    height: 4.5rem;
+  }
+
+  .ws-head__text {
+    flex-basis: 12rem;
+  }
+
+  .ws-head__title {
+    font-size: var(--text-xl);
+  }
+
+  .ws-head__meta {
+    font-size: var(--text-sm);
+  }
+
+  /* Two equal buttons across the full width. */
+  .ws-head__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  /* The strip runs to the screen edge, so a cut-off tab shows that it scrolls. */
+  .ws-tabs {
+    margin-inline-end: calc(-1 * var(--gutter));
+  }
+}
